@@ -106,10 +106,14 @@ To update later, run `npm update n8n-nodes-devdeskapp` in the same folder and re
 
 ## 🔍 First test
 
-1. Add a **DevDeskApp** node after a **Manual Trigger**.
-2. Set **Resource** to **JSON Utility** and **Operation** to **Prettify / Format**.
-3. Set **JSON Input** to `{"status":"ok","code":200}`.
-4. Click **Execute step**. The output item contains a `formatted` string and `"success": true`.
+1. Create a free API key at [devdeskapp.com/developers](https://www.devdeskapp.com/developers) and copy it.
+2. Add a **DevDesk App** node after a **Manual Trigger**.
+3. In **Credential to connect with**, choose **Create new credential**, paste the key into **API Key** and click **Save**. n8n shows *Connection tested successfully*.
+4. Set **Resource** to **JSON** and **Operation** to **Format**.
+5. Set **JSON** to `{"status":"ok","code":200}`.
+6. Click **Execute step**. The output item contains a `formatted` string and `"success": true`.
+
+If n8n shows *Authorization failed*, check that you pasted the whole key (it starts with `ddk_`). See [API errors](/api/#errors).
 
 <div class="doc-image">
   <img src="/images/fig-node-prettify.png" alt="DevDeskApp first test step: JSON Utility Prettify input, parameters and output" />
