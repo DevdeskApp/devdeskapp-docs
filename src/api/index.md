@@ -89,6 +89,13 @@ Errors use HTTP status codes and one JSON shape:
 | 500 | `internal_error` | Retry; email support@devdeskapp.com if it keeps happening. |
 | 503 | `not_configured` | Temporary; try again later. |
 
+In n8n the node shows the same `message` and `code`, so you can see which field to fix:
+
+<div class="doc-image">
+  <img src="/images/fig-node-api-error.png" alt="DevDesk App node in n8n showing the API error: 'payeeVpa' must be a UPI ID like store@okaxis, with error code invalid_input" />
+</div>
+<div class="doc-caption">A wrong UPI ID in <strong>E-Commerce → Create UPI Payment Link</strong> and the error n8n shows.</div>
+
 ## Privacy
 
 Request bodies are processed in memory to build the response and are not stored or logged. Webhook secrets are used once to check the signature and then dropped. Details are in the [Privacy Policy](https://www.devdeskapp.com/privacy-policy#api) and the [API terms](https://www.devdeskapp.com/terms-and-conditions#api).

@@ -116,6 +116,6 @@ To update later, run `npm update n8n-nodes-devdeskapp` in the same folder and re
 If n8n shows *Authorization failed*, check that you pasted the whole key (it starts with `ddk_`). See [API errors](/api/#errors).
 
 <div class="doc-image">
-  <img src="/images/fig-node-prettify.png" alt="DevDeskApp first test step: JSON Utility Prettify input, parameters and output" />
+  <img src="/images/fig-node-prettify.png" alt="DevDesk App node in n8n: JSON Format with the DevDesk App account credential, input, parameters and real output" />
 </div>
 <div class="doc-caption">Figure 3: The first test step and its real output.</div>

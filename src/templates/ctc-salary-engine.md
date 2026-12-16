@@ -8,7 +8,7 @@ description: 'n8n template #21130: estimate Indian monthly in-hand pay from annu
 <div style="margin: 1rem 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
   <span class="badge-live">Published on n8n.io</span>
   <span class="badge-live badge-green">Template ID: 21130</span>
-  <span class="badge-live badge-blue">No credentials needed</span>
+  <span class="badge-live badge-blue">Free DevDesk App API key only</span>
 </div>
 
 🔗 **Template on n8n.io:** [n8n.io/workflows/21130](https://n8n.io/workflows/21130-generate-indian-ctc-offers-and-payroll-breakdowns-with-devdeskapp/)
@@ -29,16 +29,16 @@ HR and recruiting teams often need a quick in-hand estimate while preparing an o
 3. **Offer Tracking UUID** creates the offer reference.
 4. **Compensation Hasher** computes a SHA-256 of `name | CTC | in-hand` as a tamper check.
 
-A Code node then assembles an offer and Slack-ready payload. Everything runs inside n8n with no external API calls.
+A Code node then assembles an offer and Slack-ready payload. The only credential it needs is your free DevDesk App API key.
 
 ---
 
 ## ⚙️ Parameter configuration
 
 <div class="doc-image">
-  <img src="/images/fig-ctc-parameters.png" alt="HR and Calculator node parameters: Annual CTC and Basic Salary Percentage, with the calculation steps" />
+  <img src="/images/fig-ctc-parameters.png" alt="DevDesk App node in n8n: HR Calculator CTC to In-Hand Salary with Annual CTC 1800000, Basic Salary Percentage 40 and the real output" />
 </div>
-<div class="doc-caption">Figure 2: The two parameters of <strong>CTC to In-Hand Salary</strong> and how the node uses them.</div>
+<div class="doc-caption">Figure 2: The two parameters of <strong>CTC to In-Hand Salary</strong> and the real output for an annual CTC of 18,00,000.</div>
 
 | Parameter | Internal name | Type | Node default | Value in this template |
 | :--- | :--- | :--- | :--- | :--- |

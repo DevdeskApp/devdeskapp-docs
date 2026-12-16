@@ -179,7 +179,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
           collapsed: true,
           items: [
             { text: 'AI Agents & LLM Tool Calling', link: '/solutions/ai-agents' },
-            { text: 'Local Node vs Cloud APIs', link: '/solutions/' },
+            { text: 'Node vs Code vs HTTP Request', link: '/solutions/' },
             { text: 'Production Best Practices', link: '/solutions/best-practices' }
           ]
         },
@@ -239,7 +239,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
           collapsed: false,
           items: [
             { text: '🤖 AI Agents & LLM Calling', link: '/solutions/ai-agents' },
-            { text: 'Local Node vs Cloud APIs', link: '/solutions/' },
+            { text: 'Node vs Code vs HTTP Request', link: '/solutions/' },
             { text: 'Production Best Practices', link: '/solutions/best-practices' }
           ]
         },

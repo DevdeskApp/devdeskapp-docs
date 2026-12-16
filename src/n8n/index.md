@@ -51,9 +51,9 @@ Install it from n8n's **Settings → Community nodes** screen, with no command-l
 Pick a resource and an operation, map fields with expressions, and click **Execute step**:
 
 <div class="doc-image">
-  <img src="/images/fig-node-prettify.png" alt="DevDeskApp node test step: JSON Utility Prettify with input, parameters and real output" />
+  <img src="/images/fig-node-prettify.png" alt="DevDesk App node in n8n: JSON Format with input, parameters and real output" />
 </div>
-<div class="doc-caption">Figure 2: Input, parameters and real output for <strong>JSON Utility → Prettify</strong>.</div>
+<div class="doc-caption">Figure 2: Input, parameters and real output for <strong>JSON → Format</strong>.</div>
 
 ---
 

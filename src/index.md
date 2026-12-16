@@ -20,7 +20,7 @@ description: 'Documentation for DevDeskApp and the n8n-nodes-devdeskapp communit
     </div>
     <h3 class="template-card-title">Format JSON &amp; Secure HR Payloads with DevDeskApp</h3>
     <p class="template-card-desc">
-      The official template is live on n8n.io. Click Use for free to open it in your n8n workspace. It needs no credentials.
+      The official template is live on n8n.io. Click Use for free to open it in your n8n workspace. It needs only your free DevDesk App API key.
     </p>
   </div>
   <a
@@ -66,7 +66,7 @@ description: 'Documentation for DevDeskApp and the n8n-nodes-devdeskapp communit
 
 ## 📸 Visual Workflow Execution
 
-Chain data cleaning and computation directly on the n8n canvas, with no external API calls:
+Chain data cleaning and computation directly on the n8n canvas, with typed fields instead of Code nodes:
 
 <div class="doc-image">
   <img src="/images/fig-canvas-21017.png" alt="Template 21017 developer suite workflow on the n8n canvas" />
