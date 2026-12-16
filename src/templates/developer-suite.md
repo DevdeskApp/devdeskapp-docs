@@ -8,7 +8,7 @@ description: 'n8n template #21017: format JSON, compute a SHA-256 digest, add a 
 <div style="margin: 1rem 0; display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
   <span class="badge-live">Published on n8n.io</span>
   <span class="badge-live badge-indigo">Template ID: 21017</span>
-  <span class="badge-live badge-blue">No credentials needed</span>
+  <span class="badge-live badge-blue">Free DevDesk App API key only</span>
 </div>
 
 🔗 **Template on n8n.io:** [n8n.io/workflows/21017](https://n8n.io/workflows/21017-format-json-and-secure-hr-payloads-with-devdeskapp-utilities/)
@@ -22,7 +22,7 @@ description: 'n8n template #21017: format JSON, compute a SHA-256 digest, add a 
 
 ## 🎯 Overview
 
-This workflow shows five DevDeskApp operations chained on one sample payload, with no Code-node logic for the transformations and no external APIs:
+This workflow shows five DevDeskApp operations chained on one sample payload, with no Code-node logic for the transformations:
 
 1. **JSON Prettifier** formats the minified `rawMinifiedApiData` string.
 2. **SHA-256 Digest** hashes the formatted JSON.
@@ -30,7 +30,7 @@ This workflow shows five DevDeskApp operations chained on one sample payload, wi
 4. **Slugifier** turns the candidate name into a URL-safe slug.
 5. **CTC Calculator** estimates monthly take-home pay from the annual CTC.
 
-A final Code node merges the five results into one item. It needs no credentials, so you can run it right after import.
+A final Code node merges the five results into one item. It needs only your free DevDesk App API key, so you can run it right after you pick the credential.
 
 ---
 

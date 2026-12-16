@@ -1,17 +1,17 @@
 ---
 title: 'Architecture & Privacy'
-description: 'How DevDeskApp keeps data local: tools that process input in the browser, and an n8n node that runs in-process with no external API calls.'
+description: 'How DevDeskApp handles data: web tools that process input in the browser, and an n8n node that calls the DevDesk App API, which processes requests in memory and stores nothing.'
 ---
 # Architecture & Privacy
 
-DevDeskApp is built local-first. The web tools process your input in the browser, and the n8n node processes items inside your n8n instance. This page explains how each part handles data.
+DevDeskApp is built privacy-first. The web tools process your input in the browser, and the n8n node (from version 0.2.0) sends each item to the [DevDesk App API](/api/), which processes it in memory and stores nothing. This page explains how each part handles data.
 
 ## Architectural model
 
 <div class="doc-image">
-  <img src="/images/fig-architecture.png" alt="DevDeskApp architecture: browser web app and the n8n community node, both processing data locally" />
+  <img src="/images/fig-architecture.png" alt="DevDesk App architecture: web tools process input in the browser; the n8n node sends each item to the DevDesk App API, which processes it in memory and stores nothing" />
 </div>
-<div class="doc-caption">Figure 1: Two products, one rule. The data you transform is processed where it already is.</div>
+<div class="doc-caption">Figure 1: Web tools work in your browser; the n8n node uses the DevDesk App API, which keeps no request data.</div>
 
 ## Security and data isolation
 
@@ -22,20 +22,15 @@ DevDeskApp Web is a Vue 3 single-page app, installable as a PWA.
 3. **Site analytics.** The site records page-view analytics to understand which tools are used. The tools do not send what you type into them.
 
 ### n8n community node
-Calling an external utility API from an n8n **HTTP Request** node means:
-- the provider's logs can capture customer records, PII and financial data,
-- a provider outage breaks your workflow,
-- rate limits drop items during peak load.
-
-`n8n-nodes-devdeskapp` avoids all three. It runs synchronously in the n8n process that executes the workflow:
-- Hashes use the Node.js `crypto` module (`createHash`, `randomUUID`).
-- Text, JSON and casing operations are deterministic functions with no I/O.
-- The CTC calculation is plain arithmetic with no network access.
-- Every output item keeps `pairedItem`, so later nodes can reach the matching input item.
+From version 0.2.0, `n8n-nodes-devdeskapp` is a client for the [DevDesk App API](/api/):
+- Each input item becomes one HTTPS `POST` to `https://www.devdeskapp.com/api/v1/{resource}/{operation}`, authenticated with your free API key.
+- The API processes the request body in memory and returns the result. Request bodies are not stored or logged; only a per key request count is kept for the daily limit.
+- Hashes use the Node.js `crypto` module (`createHash`, `randomUUID`). Text, JSON, casing and CTC operations are deterministic functions.
+- The node keeps n8n item linking, so later nodes can reach the matching input item.
+- API errors come back as a clear message and error code. See [API errors](/api/#errors).
 
 ## Scalability and performance
 
-Because the operations are pure, synchronous functions:
-- **Throughput:** in a local benchmark, 10,000 items took 12.6 ms (CTC), 22.6 ms (Prettify), 40.7 ms (Slugify) and 46.5 ms (SHA-256) of node logic. See [Local vs Cloud](/solutions/).
-- **Memory:** use scales with the size of the items you pass in. Nothing is cached between executions.
+- **Throughput:** each item is one HTTPS round trip. The free plan allows 1,000 requests per key per day, shown in the `X-RateLimit-*` response headers. See [Node vs Code vs HTTP Request](/solutions/).
+- **Memory:** the API keeps nothing between requests. Nothing is cached between executions.
 - **Deterministic results:** the same input and parameters always give the same output (UUID generation is the exception, by design). The node's test suite covers each operation.

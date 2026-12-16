@@ -29,10 +29,10 @@ Workflows often need the same small transformations again and again:
 
 | Dimension | Code node or cloud utility API | With `n8n-nodes-devdeskapp` |
 | :--- | :--- | :--- |
-| **Execution** | Code: in-process. Cloud API: a network round trip per call | **In-process, no HTTP calls** |
-| **Data privacy** | Cloud API: payloads leave your instance | **Payloads stay in your n8n process** |
+| **Execution** | Code: in-process. Generic APIs: a different account and format per task | **One [DevDesk App API](/api/) key and one HTTPS request per item** |
+| **Data privacy** | Varies by provider | **Processed in memory, never stored or logged** |
 | **Maintenance** | Hand-written JavaScript per workflow | **Form fields and dropdowns, no code** |
-| **Item linking** | Depends on your code | **`pairedItem` set on every output item** |
+| **Item linking** | Depends on your code | **n8n links every output item to its input item** |
 | **AI agents** | Needs a custom tool | **`usableAsTool: true`, attach it to an AI Agent's Tool port** |
 
 ---
@@ -51,9 +51,9 @@ Install it from n8n's **Settings → Community nodes** screen, with no command-l
 Pick a resource and an operation, map fields with expressions, and click **Execute step**:
 
 <div class="doc-image">
-  <img src="/images/fig-node-prettify.png" alt="DevDeskApp node test step: JSON Utility Prettify with input, parameters and real output" />
+  <img src="/images/fig-node-prettify.png" alt="DevDesk App node in n8n: JSON Format with input, parameters and real output" />
 </div>
-<div class="doc-caption">Figure 2: Input, parameters and real output for <strong>JSON Utility → Prettify</strong>.</div>
+<div class="doc-caption">Figure 2: Input, parameters and real output for <strong>JSON → Format</strong>.</div>
 
 ---
 

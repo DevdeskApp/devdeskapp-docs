@@ -4,7 +4,11 @@ description: 'Reference for all 19 n8n-nodes-devdeskapp operations in 5 resource
 ---
 # Operations Reference
 
-`n8n-nodes-devdeskapp` (latest: <NodeVersion />) gives you **one node with 5 resources and 19 operations**. Every operation runs synchronously inside your n8n process, makes no HTTP calls and returns one output item per input item (with `pairedItem` set).
+`n8n-nodes-devdeskapp` (latest: <NodeVersion />) gives you **one node with 5 resources and 19 operations**. From version 0.2.0 every operation calls the [DevDesk App API](/api/) with your free API key and returns one output item per input item. Field names and outputs are the same as in 0.1.x, so existing workflows only need the new credential.
+
+::: tip API key needed from 0.2.0
+Create a free key at [devdeskapp.com/developers](https://www.devdeskapp.com/developers) and add it as a **DevDesk App API** credential. Version 0.1.x ran inside n8n without a key.
+:::
 
 <div class="doc-image">
   <img src="/images/fig-operations-map.png" alt="DevDeskApp node: 5 resources and 19 operations with their internal resource and operation values" />

@@ -56,9 +56,9 @@ For batches from third parties where a few records may be malformed:
 
 ## 3. Batch processing
 
-The node's operations are synchronous and run in the n8n process with no network calls:
+Each item is one request to the [DevDesk App API](/api/):
 
-- **No rate limits.** You do not need **Loop Over Items** to avoid throttling. In a local benchmark, 10,000 items took about 13 ms for CTC, 23 ms for Prettify, 41 ms for Slugify and 46 ms for SHA-256 (node logic only, excluding n8n overhead).
+- **Daily limit.** The free plan allows 1,000 requests per key per day. For large lists, use **Loop Over Items** with batches and check the `X-RateLimit-Remaining` header in the API reference.
 - **Memory comes from your data.** Memory use grows with the size of the items you pass in. For very large or deeply nested payloads, split the input first so a single execution does not hold everything at once.
 
 ---
@@ -88,4 +88,4 @@ On self-hosted n8n, set `N8N_COMMUNITY_PACKAGES_ALLOW_TOOL_USAGE=true` so commun
 - Use **SHA-256** or **SHA-512** for integrity checks and fingerprints. Reserve **MD5** and **SHA-1** for legacy lookups such as Gravatar.
 - A plain hash is **not** a signature. To verify Razorpay, Shopify or Stripe webhooks, use **E-Commerce & FinTech → Webhook Signature Verifier**, which checks the provider's HMAC-SHA256 signature with your shared secret. Store that secret in a credential or environment variable, not in the workflow JSON.
 - The **Hash** output includes the original `input`. Drop it with a **Set** node if the raw value must not travel further.
-- The node makes no network calls and writes nothing to disk. n8n itself stores execution data, including inputs and outputs, according to your **execution saving** settings, so turn those down for workflows that handle secrets.
+- The API processes each request in memory and does not store or log request bodies; webhook secrets are used once and dropped. n8n itself stores execution data, including inputs and outputs, according to your **execution saving** settings, so turn those down for workflows that handle secrets.

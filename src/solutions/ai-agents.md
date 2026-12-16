@@ -15,7 +15,7 @@ The DevDeskApp node declares `usableAsTool: true`, so you can attach it to the *
 2. **Exact strings.** A model cannot compute a SHA-256 hash, Base64 or a UUID in its head. It will invent something that looks right.
 3. **Smaller prompts.** Minifying a large JSON payload before it goes into the prompt removes indentation and line breaks, which saves tokens.
 
-The node runs inside your n8n process and makes no network calls of its own. Data you pass to the **chat model**, though, still goes to that model's provider. Hash or strip sensitive fields *before* they reach the agent if they must not leave your instance.
+The node sends each item to the [DevDesk App API](/api/), which processes it in memory and stores nothing. Data you pass to the **chat model**, though, goes to that model's provider. Hash or strip sensitive fields *before* they reach the agent.
 
 ---
 

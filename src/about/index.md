@@ -13,9 +13,9 @@ Every day, engineers and automation builders paste sensitive data into random on
 - passwords and tokens into third-party hash generators,
 - salary figures into calculator websites.
 
-DevDeskApp keeps that processing local:
+DevDeskApp keeps that processing private:
 1. **DevDeskApp Web** ([devdeskapp.com](https://www.devdeskapp.com/)): the tools process your input in your browser. It is not sent to a DevDeskApp server.
-2. **n8n community node (`n8n-nodes-devdeskapp`)**: runs inside your n8n instance as plain Node.js code, with no external API calls and no third-party downtime.
+2. **n8n community node (`n8n-nodes-devdeskapp`)**: calls the free [DevDesk App API](/api/), which processes each request in memory and stores nothing.
 
 ---
 
@@ -36,8 +36,8 @@ More than 340 tools, grouped for everyday work:
 
 ## Core principles
 
-- **Privacy first:** the data you transform is processed where it already is, in your browser or your n8n instance.
-- **Speed:** no network round trip for the processing itself.
+- **Privacy first:** web tools process data in your browser, and the API processes n8n items in memory without storing them.
+- **Clear errors:** the API returns a readable message and error code for every bad input.
 - **Transparent maths:** calculators document their formulas. The CTC calculation shows the PF cap, PT and tax slabs it uses, and its output is an estimate.
 - **Open source:** the n8n node is MIT licensed.
 

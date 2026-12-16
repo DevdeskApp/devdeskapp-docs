@@ -5,7 +5,7 @@ description: 'Catalog of 10 official DevDeskApp n8n templates: AI LLM ingestion,
 
 # 📋 Official n8n Workflow Templates
 
-Discover and deploy production-ready n8n automation blueprints built with **`n8n-nodes-devdeskapp`**. The DevDeskApp nodes in every template run inside your n8n process and make no external API calls, so the data they format, hash or calculate stays on your instance.
+Discover and deploy production-ready n8n automation blueprints built with **`n8n-nodes-devdeskapp`**. The DevDesk App nodes in every template call the free [DevDesk App API](/api/), which processes each item in memory and stores nothing. You only need one free API key.
 
 <div class="official-template-card">
   <div class="template-card-left">

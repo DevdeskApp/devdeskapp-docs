@@ -112,6 +112,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
     nav: [
       { text: 'DevDeskApp Suite', link: '/about/' },
       { text: 'n8n Node Guide', link: '/n8n/' },
+      { text: 'API Reference', link: '/api/' },
       { text: '📋 Templates', link: '/templates/' },
       { text: '🤖 AI Agents & LLMs', link: '/solutions/ai-agents' },
       { text: '💼 Hire Us / Services', link: '/services/' },
@@ -153,6 +154,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
             { text: 'Node Overview', link: '/n8n/' },
             { text: 'Step-by-Step Installation', link: '/n8n/installation' },
             { text: 'Operations Reference', link: '/n8n/operations' },
+            { text: 'DevDesk App API Reference', link: '/api/' },
             { text: 'Templates Hub', link: '/n8n/workflow-templates' }
           ]
         },
@@ -177,7 +179,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
           collapsed: true,
           items: [
             { text: 'AI Agents & LLM Tool Calling', link: '/solutions/ai-agents' },
-            { text: 'Local Node vs Cloud APIs', link: '/solutions/' },
+            { text: 'Node vs Code vs HTTP Request', link: '/solutions/' },
             { text: 'Production Best Practices', link: '/solutions/best-practices' }
           ]
         },
@@ -237,7 +239,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
           collapsed: false,
           items: [
             { text: '🤖 AI Agents & LLM Calling', link: '/solutions/ai-agents' },
-            { text: 'Local Node vs Cloud APIs', link: '/solutions/' },
+            { text: 'Node vs Code vs HTTP Request', link: '/solutions/' },
             { text: 'Production Best Practices', link: '/solutions/best-practices' }
           ]
         },

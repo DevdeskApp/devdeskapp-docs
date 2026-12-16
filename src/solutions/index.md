@@ -1,52 +1,60 @@
 ---
-title: 'Local n8n Node vs Cloud APIs'
-description: 'Why run utilities in a local n8n node instead of cloud APIs: latency, cost, rate limits and keeping sensitive data inside your own infrastructure.'
+title: 'DevDesk App Node vs Code Node vs HTTP Request'
+description: 'When to use the DevDesk App n8n node, a Code node or a generic HTTP Request node for JSON, hashing, GST, UPI and salary tasks: setup, privacy, limits and maintenance.'
 ---
-# Local Node vs Cloud APIs
+# DevDesk App Node vs Code Node vs HTTP Request
 
-To format, hash or calculate data inside an n8n workflow, you can either call an external utility API over HTTP or run the logic in a community node inside n8n. This page compares the two.
+To format JSON, hash data, map a product catalog or work out an in-hand salary inside an n8n workflow, you have three common choices. This page compares them so you can pick the right one for each workflow.
 
 ---
 
-## Architectural comparison
+## How the DevDesk App node works
 
-<div class="doc-image">
-  <img src="/images/fig-local-vs-cloud.png" alt="Measured time for 10,000 items in the local DevDeskApp node compared with sequential cloud API calls" />
-</div>
-<div class="doc-caption">Figure 1: Measured node logic for 10,000 items, compared with an illustrative 150 ms HTTP round trip per call.</div>
+From version 0.2.0 the DevDesk App node is a client for the [DevDesk App API](/api/). For every input item it sends one HTTPS request to `https://www.devdeskapp.com/api/v1/{resource}/{operation}` with your free API key, and returns the API response as the output item. Field names and outputs are the same as in 0.1.x.
 
-- **Cloud API:** each item becomes an HTTPS request: DNS, TLS, the network round trip, then the provider's auth and rate limiting.
-- **DevDeskApp node:** each item is a function call in the same Node.js process as the rest of the workflow. There is no network step.
+- **Setup:** install the node, create a free key at [devdeskapp.com/developers](https://www.devdeskapp.com/developers) and add a **DevDesk App API** credential.
+- **Privacy:** request bodies are processed in memory and never stored or logged. Only a per key request count is kept for the daily limit. See [Privacy](/api/#privacy).
+- **Limits:** 1,000 requests per key per day on the free plan. Every response carries `X-RateLimit-*` headers.
 
 ---
 
 ## Key decision dimensions
 
-### 1. Latency and batch throughput
-- **Cloud API:** a typical round trip is tens to hundreds of milliseconds. At 150 ms per call, 500 sequential items take about 75 seconds and 10,000 take about 25 minutes, before any rate limits.
-- **DevDeskApp:** in a local benchmark of the compiled v0.1.6 logic, 10,000 items took 12.6 ms (CTC) to 46.5 ms (SHA-256). That is a few microseconds per item. n8n's own per-node overhead comes on top, but it is the same for any node.
+### 1. Setup and maintenance
+- **DevDesk App node:** typed fields and dropdowns, the same output shape for every item, and fixes ship as node or API updates.
+- **Code node:** you write and maintain the JavaScript yourself, including edge cases such as GST rounding or UPI ID checks.
+- **HTTP Request node:** generic URL, header and body fields. You build each request body by hand.
 
 ### 2. Data privacy
-- **Cloud API:** the emails, salaries or payloads you send cross your network boundary and may appear in the provider's logs.
-- **DevDeskApp:** the node makes no network calls. The data stays wherever your n8n runs: self-hosted, private cloud or n8n Cloud.
+- **DevDesk App node:** each item is sent over HTTPS to the DevDesk App API, processed in memory and not stored.
+- **Code node:** data stays inside your n8n instance.
+- **HTTP Request node:** depends on the service you call.
 
-### 3. Reliability
-- **Cloud API:** an outage, expired key or changed API breaks every workflow that depends on it.
-- **DevDeskApp:** no third-party dependency at run time. If n8n is running, the node runs, and the same input always gives the same output.
+### 3. Speed and volume
+- **DevDesk App node:** one HTTPS round trip per item, so large batches take longer than in-process code. Use **Loop Over Items** with batches for big lists and keep within the daily limit.
+- **Code node:** fastest for very large batches because there is no network step.
 
-### 4. Cost and licensing
-- **Cloud API:** usually billed per request or per monthly tier.
-- **DevDeskApp:** MIT licensed and free to use, with no per-execution fees.
+### 4. Error messages
+- **DevDesk App node:** clear messages such as `'payeeVpa' must be a UPI ID like store@okaxis.` with an error code, and it works with n8n's **On Error → Continue** setting.
+- **Code node:** whatever your own code throws.
 
 ---
 
 ## Comparative matrix
 
-| Characteristic | DevDeskApp node | Cloud / SaaS utility API | Custom Code node |
+| Characteristic | DevDesk App node | Code node | HTTP Request node |
 | :--- | :--- | :--- | :--- |
-| **Time per item (node logic)** | ~0.001–0.005 ms (measured) | Tens to hundreds of ms | Similar to DevDeskApp |
-| **Setup** | Install once, no credentials | API keys and credentials | Write and maintain JS |
-| **Payload privacy** | Stays in your n8n instance | Sent to the provider | Stays in your n8n instance |
-| **Updates** | Update from **Settings → Community Nodes** | Managed by the provider | You maintain the code |
-| **Network needed** | No | Yes | No |
-| **UI** | Typed n8n fields and dropdowns | Generic HTTP Request fields | Code editor |
+| **Setup** | Install once, free API key | None | URL, auth and body per call |
+| **UI** | Typed n8n fields and dropdowns | Code editor | Generic HTTP fields |
+| **Payload privacy** | Sent over HTTPS, processed in memory, never stored | Stays in your n8n instance | Depends on the service |
+| **Network needed** | Yes | No | Yes |
+| **Maintenance** | Updated by DevDesk App | You maintain the code | You maintain the requests |
+| **Cost** | Free, 1,000 requests per key per day | Free | Depends on the service |
+
+---
+
+## Which one to choose
+
+- Use the **DevDesk App node** when you want ready made, tested India commerce and data tasks (UPI links, GST rows, WhatsApp payloads, CTC to in-hand salary) without writing code.
+- Use a **Code node** when data must never leave your n8n instance or you process very large batches.
+- Use an **HTTP Request node** when you need a service the DevDesk App node does not cover.
