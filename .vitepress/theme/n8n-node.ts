@@ -10,7 +10,7 @@ export const N8N_NODE_NPM_URL = `https://www.npmjs.com/package/${N8N_NODE_PACKAG
 export const N8N_NODE_VERSIONS_URL = `${N8N_NODE_NPM_URL}?activeTab=versions`
 export const N8N_NODE_REGISTRY_LATEST_URL = `https://registry.npmjs.org/${N8N_NODE_PACKAGE}/latest`
 /** Used only when the registry and the sibling repo are both unavailable at build time. */
-export const N8N_NODE_FALLBACK_VERSION = '0.1.6'
+export const N8N_NODE_FALLBACK_VERSION = '0.3.0'
 
 const SEMVER = /^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/
 

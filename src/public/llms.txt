@@ -1,21 +1,29 @@
 # DevDeskApp Documentation
 
-> Official documentation for DevDeskApp (340+ browser-based developer tools at https://www.devdeskapp.com) and the `n8n-nodes-devdeskapp` n8n community node.
+> Official documentation for DevDeskApp (340+ browser-based developer tools at https://www.devdeskapp.com) and its n8n community nodes.
 > Full context: https://docs.devdeskapp.com/llms-full.txt
 
-`n8n-nodes-devdeskapp` (v0.1.6, MIT) adds one node, DevDeskApp, with 19 operations in 5 resources. Operations run synchronously inside the n8n process with no external API calls and need no credentials. The node declares `usableAsTool: true`, so it can be attached to an n8n AI Agent's Tool port.
+Two npm packages, both MIT:
+- `n8n-nodes-devdeskapp` (0.3.0): the DevDesk App node with 19 utility operations in 5 resources. Since 0.2.0 every operation sends one HTTPS request per item to the DevDesk App API and needs a free API key.
+- `@devdeskapp/n8n-nodes-devdeskapp`: the DevDesk Invoices node. It creates, issues and tracks GST and VAT invoices, customers, products and payments.
+
+Both nodes use the same credential and can be attached to an n8n AI Agent's Tool port.
 
 ## Core facts
 - Web app: 340+ tools that process input in the browser.
-- n8n node: 19 operations (JSON, Crypto, Text, Calculator, E-commerce). Each output item keeps `pairedItem`. Errors throw `NodeOperationError`, or return `{ "error": "..." }` when the node's On Error setting continues.
-- Measured node logic for 10,000 items: CTC 12.6 ms, JSON prettify 22.6 ms, slugify 40.7 ms, SHA-256 46.5 ms.
-- 7 templates published on n8n.io: #21017, #21130, #21376, #21593, #21594, #21595, #21596. #21593 to #21596 need a small fix after import, documented on each template page.
+- n8n node: 19 operations (JSON, Crypto, Text, Calculator, E-commerce). n8n links each output item to its input item. API errors stop the node with a readable message, or are returned on the item when On Error continues.
+- Invoices node: 26 operations (Business, Customer, Invoice, Product).
+- API key: free at https://www.devdeskapp.com/developers. The utility API allows 1,000 requests per key per day. DevDesk Invoices allows 120 requests per minute and 500 invoices per month.
+- Privacy: the utility API processes requests in memory and does not store them. DevDesk Invoices stores the records you save, in Singapore.
+- 10 templates published on n8n.io: #21017, #21130, #21376, #21593, #21594, #21595, #21596, #22360, #22361, #22363. #21593 to #21596 need a small fix after import, documented on each template page.
 
 ## Documentation index
 - [Getting Started](https://docs.devdeskapp.com/n8n/): What the node does and when to use it.
 - [Installation Guide](https://docs.devdeskapp.com/n8n/installation): Community Nodes UI, Docker and manual npm install.
 - [Operations Reference](https://docs.devdeskapp.com/n8n/operations): Parameters, output fields and real outputs for all 19 operations.
-- [Workflow Templates](https://docs.devdeskapp.com/n8n/workflow-templates): Overview of the 7 published templates.
+- [DevDesk Invoices Node](https://docs.devdeskapp.com/n8n/invoices): Installation, 26 operations, line items, tax, payments, PDF files and limits.
+- [DevDesk App API](https://docs.devdeskapp.com/api/): Authentication, limits, errors and all utility endpoints.
+- [Workflow Templates](https://docs.devdeskapp.com/n8n/workflow-templates): Overview of the 10 published templates.
 - [Templates Hub](https://docs.devdeskapp.com/templates/): Catalog with one page per template.
 - [Template #21017: Developer Suite](https://docs.devdeskapp.com/templates/developer-suite): prettify, SHA-256, UUID, slugify and CTC in one chain.
 - [Template #21130: CTC Salary Engine](https://docs.devdeskapp.com/templates/ctc-salary-engine): Annual CTC to monthly in-hand breakdown.
@@ -26,7 +34,7 @@
 - [Template #21596: Notion to WordPress Publisher](https://docs.devdeskapp.com/templates/notion-wordpress-publisher): SEO slug, content hash and WordPress publishing.
 - [How to Import Templates](https://docs.devdeskapp.com/templates/how-to-import): Copy a template and paste it onto the n8n canvas.
 - [AI Agents & LLM Function Calling](https://docs.devdeskapp.com/solutions/ai-agents): Using the node as an AI Agent tool.
-- [Local Node vs Cloud APIs](https://docs.devdeskapp.com/solutions/): Measured timings and trade-offs.
+- [Node vs Code vs HTTP Request](https://docs.devdeskapp.com/solutions/): When to use which.
 - [Production Best Practices](https://docs.devdeskapp.com/solutions/best-practices): Paired items, error handling, batches and hashing.
 - [Architecture & Privacy](https://docs.devdeskapp.com/about/architecture): How the web app and the node handle data.
 

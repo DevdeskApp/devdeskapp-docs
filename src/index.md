@@ -2,7 +2,7 @@
 layout: page
 titleTemplate: false
 title: 'DevDeskApp Docs: n8n Node & Developer Utilities'
-description: 'Documentation for DevDeskApp and the n8n-nodes-devdeskapp community node: installation, operations, workflow templates and AI agent tool calling.'
+description: 'Documentation for DevDeskApp and the n8n nodes for utilities and invoices: installation, operations, workflow templates and AI agent tool calling.'
 ---
 
 <HeroShowcase />
@@ -44,7 +44,7 @@ description: 'Documentation for DevDeskApp and the n8n-nodes-devdeskapp communit
   </div>
   <div class="pipeline-arrow">&rarr;</div>
   <div class="pipeline-step active-node">
-    <span class="step-badge">In-process</span>
+    <span class="step-badge">DevDesk App API</span>
     <span class="step-title">⚡ DevDeskApp Node</span>
     <span class="step-desc">JSON • Crypto • CTC • Slug</span>
   </div>

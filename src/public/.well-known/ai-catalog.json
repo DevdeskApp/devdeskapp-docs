@@ -54,12 +54,12 @@
     },
     {
       "identifier": "urn:air:docs.devdeskapp.com:doc:zero-leak",
-      "displayName": "DevDeskApp Zero-Leak Security Architecture",
+      "displayName": "DevDeskApp Architecture and Privacy",
       "type": "text/html",
       "url": "https://docs.devdeskapp.com/about/architecture",
       "representativeQueries": [
         "devdeskapp zero leak privacy architecture",
-        "in-memory n8n security",
+        "n8n data handling",
         "local developer tools security"
       ]
     }

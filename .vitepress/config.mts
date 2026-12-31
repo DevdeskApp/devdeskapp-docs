@@ -90,7 +90,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
             name: 'DevDeskApp n8n Community Node',
             applicationCategory: 'DeveloperApplication, AutomationTool, AIAgentTool',
             operatingSystem: 'Cross-platform, Node.js, Docker, Linux, macOS, Windows',
-            description: 'In-memory deterministic utility suite and AI Agent function calling tool for n8n workflows.',
+            description: 'n8n nodes for GST and VAT invoices, UPI links, GST return JSON, salary, webhook checks, JSON and text, also usable as AI Agent tools.',
             url: 'https://docs.devdeskapp.com',
             offers: {
               '@type': 'Offer',
@@ -119,6 +119,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
       {
         text: 'More',
         items: [
+          { text: '🧾 DevDesk Invoices Node', link: '/n8n/invoices' },
           { text: '⚙️ Operations Reference', link: '/n8n/operations' },
           { text: '📋 Templates Catalog', link: '/templates/' },
           { text: '🏛️ Architecture & Solutions', link: '/solutions/' },
@@ -130,7 +131,8 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
           { text: '📄 CTC Offer Letter Blueprint', link: 'https://n8n.io/workflows/21594-generate-indian-ctc-offer-letters-with-devdeskapp-google-docs-gmail-and-slack/' },
           { text: '📊 Meta CAPI Lead Sync Blueprint', link: 'https://n8n.io/workflows/21595-hash-and-sync-leads-to-meta-capi-with-devdeskapp-google-sheets-and-slack/' },
           { text: '📝 Notion to WordPress Blueprint', link: 'https://n8n.io/workflows/21596-publish-seo-safe-notion-blog-posts-to-wordpress-with-devdeskapp-and-slack/' },
-          { text: '🐙 Node GitHub Repo', link: 'https://github.com/DevdeskApp/n8n-nodes-devdeskapp' },
+          { text: '🐙 DevDesk Invoices on GitHub', link: 'https://github.com/DevdeskApp/n8n-nodes-devdeskapp' },
+          { text: '🐙 DevDesk App Node on GitHub', link: 'https://github.com/DevdeskApp/n8n-nodes-devdeskapp-tools' },
           { text: '🌐 DevDeskApp Web App', link: 'https://www.devdeskapp.com' }
         ]
       }
@@ -142,7 +144,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
           collapsed: false,
           items: [
             { text: 'Platform Overview', link: '/about/' },
-            { text: 'Zero-Leak Architecture', link: '/about/architecture' }
+            { text: 'Architecture & Privacy', link: '/about/architecture' }
           ]
         }
       ],
@@ -154,6 +156,7 @@ export default defineConfigWithTheme<DefaultTheme.Config & { n8nNodeVersion: str
             { text: 'Node Overview', link: '/n8n/' },
             { text: 'Step-by-Step Installation', link: '/n8n/installation' },
             { text: 'Operations Reference', link: '/n8n/operations' },
+            { text: 'DevDesk Invoices Node', link: '/n8n/invoices' },
             { text: 'DevDesk App API Reference', link: '/api/' },
             { text: 'Templates Hub', link: '/n8n/workflow-templates' }
           ]

@@ -6,6 +6,8 @@ description: 'Install n8n-nodes-devdeskapp step by step from the n8n Community n
 
 You can install `n8n-nodes-devdeskapp` from n8n's **Community nodes** settings page or manually with npm.
 
+The same steps work for the [DevDesk Invoices node](/n8n/invoices). Enter `@devdeskapp/n8n-nodes-devdeskapp` as the package name instead.
+
 **Latest release:** <NodeVersion /> ([all versions on npm](https://www.npmjs.com/package/n8n-nodes-devdeskapp?activeTab=versions)). Installing without a version number always gets the latest one.
 
 ::: tip Who can install

@@ -4,23 +4,25 @@
 > Canonical URL: https://docs.devdeskapp.com/llms-full.txt
 > Documentation: https://docs.devdeskapp.com
 > Web application: https://www.devdeskapp.com
-> npm package: https://www.npmjs.com/package/n8n-nodes-devdeskapp
+> npm packages: https://www.npmjs.com/package/n8n-nodes-devdeskapp and https://www.npmjs.com/package/@devdeskapp/n8n-nodes-devdeskapp
 > Template #21017: https://n8n.io/workflows/21017-format-json-and-secure-hr-payloads-with-devdeskapp-utilities/
 
 ---
 
 ## 1. Summary
 
-DevDeskApp has two parts:
+DevDeskApp has three parts:
 1. **Web app**: 340+ browser-based developer tools (formatters, encoders, hash generators, generators, CTC and HR calculators) at https://www.devdeskapp.com. Tools process input in the browser.
-2. **n8n community node** `n8n-nodes-devdeskapp` (v0.1.6, MIT): one node, "DevDeskApp", with **19 operations in 5 resources**.
+2. **n8n community node** `n8n-nodes-devdeskapp` (0.3.0, MIT): the "DevDesk App" node with **19 operations in 5 resources**.
+3. **DevDesk Invoices**: invoices at https://www.devdeskapp.com/invoices and the n8n package `@devdeskapp/n8n-nodes-devdeskapp` (MIT) with 26 operations.
 
-Node behaviour:
-- Runs synchronously inside the n8n process. No external API calls and no credentials.
-- Every output item carries `pairedItem: { item: i }`.
-- Errors throw `NodeOperationError` linked to the item. If the node's **On Error** setting is set to continue, failed items return `{ "error": "<message>" }`.
+Behaviour of the DevDesk App node:
+- Since 0.2.0 every operation sends one HTTPS POST per item to `https://www.devdeskapp.com/api/v1/{resource}/{operation}`.
+- It needs a **DevDesk App API** credential with a free key from https://www.devdeskapp.com/developers. The free plan allows 1,000 requests per key per day.
+- Requests are processed in memory and not stored or logged.
+- n8n links every output item to its input item.
+- API errors stop the node with a readable message. If **On Error** is set to continue, the error is returned on the item.
 - `usableAsTool: true`: it can be attached to an n8n AI Agent's Tool port.
-- Measured node logic (10,000 items, compiled v0.1.6, Node.js 24): CTC 12.6 ms, prettify 22.6 ms, slugify 40.7 ms, SHA-256 46.5 ms. That is about 0.001 to 0.005 ms per item, before n8n's own overhead.
 
 ---
 
@@ -152,12 +154,34 @@ Full parameters: https://docs.devdeskapp.com/n8n/operations
 
 ---
 
+## 2b. DevDesk Invoices node (`@devdeskapp/n8n-nodes-devdeskapp`)
+
+| Resource | Operations |
+| :--- | :--- |
+| Business | Create, Delete, Get, Get Many, Update |
+| Customer | Create, Create or Update (by external ID), Delete, Get, Get Many, Update |
+| Invoice | Create, Delete (drafts), Download PDF, Get, Get Many, Issue, Record Payment, Update (drafts), Void |
+| Product | Create, Create or Update (by SKU), Delete, Get, Get Many, Update |
+
+- An invoice is `draft`, `issued`, `paid` or `void`. An issued invoice cannot be edited or deleted, only paid or voided.
+- Every line needs a `taxRate` (0 when no tax applies) unless it has a `productId` or the tax mode is none.
+- GST rates: 0, 0.25, 3, 5, 12, 18, 28, 40. Same state gives CGST and SGST, another state gives IGST.
+- Free plan per key: 120 requests per minute, 500 invoices per month, 5,000 customers, 5,000 products, 10 businesses.
+- Records are stored in Singapore under the ID of the API key.
+- Leave Retry On Fail off for Create and Record Payment, because a retry sends all items again.
+
+Full guide: https://docs.devdeskapp.com/n8n/invoices
+
+---
+
 ## 3. Installation
 
 ### n8n UI (recommended)
 1. **Settings → Community Nodes → Install**.
 2. Enter `n8n-nodes-devdeskapp`.
 3. Tick the risk acknowledgement and click **Install**.
+
+For invoices, enter `@devdeskapp/n8n-nodes-devdeskapp` instead.
 
 ### Docker
 ```bash
@@ -225,7 +249,7 @@ Data sent to the chat model goes to that model's provider. Hash or strip sensiti
   "name": "n8n-nodes-devdeskapp",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Any platform that runs n8n",
-  "softwareVersion": "0.1.6",
+  "softwareVersion": "0.3.0",
   "license": "https://opensource.org/licenses/MIT",
   "url": "https://docs.devdeskapp.com",
   "downloadUrl": "https://www.npmjs.com/package/n8n-nodes-devdeskapp"

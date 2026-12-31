@@ -1,6 +1,6 @@
 # 📖 DevDeskApp Documentation Portal
 
-> Official documentation for the **DevDeskApp** platform (340+ browser-based developer tools) and the **`n8n-nodes-devdeskapp`** community node.
+> Official documentation for the **DevDeskApp** platform (340+ browser-based developer tools) and its n8n community nodes.
 
 <div align="center">
 
@@ -17,8 +17,9 @@
 ## 🌟 What is DevDeskApp?
 
 1. **[DevDeskApp Web](https://www.devdeskapp.com/)**: 340+ browser-based tools (JSON formatters, hash generators, encoders, CTC and HR calculators) that process your input in the browser.
-2. **[`n8n-nodes-devdeskapp`](https://www.npmjs.com/package/n8n-nodes-devdeskapp)**: an n8n community node with 19 operations that run inside your n8n process with no external API calls.
-3. **AI Agent tools**: the node declares `usableAsTool: true`, so n8n AI Agents can call it for exact salary maths, hashes and JSON formatting.
+2. **[`n8n-nodes-devdeskapp`](https://www.npmjs.com/package/n8n-nodes-devdeskapp)**: an n8n community node with 19 utility operations. It calls the free DevDesk App API.
+3. **[`@devdeskapp/n8n-nodes-devdeskapp`](https://www.npmjs.com/package/@devdeskapp/n8n-nodes-devdeskapp)**: the DevDesk Invoices node for GST and VAT invoices, customers, products and payments.
+4. **AI Agent tools**: both nodes declare `usableAsTool: true`, so n8n AI Agents can call it for exact salary maths, hashes and JSON formatting.
 
 ---
 
@@ -30,9 +31,10 @@ Built with **VitePress 1.6**:
 | :--- | :--- | :--- |
 | **DevDeskApp Suite** | [`/about/`](https://docs.devdeskapp.com/about/) | Platform, architecture and privacy model |
 | **n8n Node Guide** | [`/n8n/`](https://docs.devdeskapp.com/n8n/) | Installation, Docker and the operations reference |
-| **Templates Hub** | [`/templates/`](https://docs.devdeskapp.com/templates/) | The 7 published n8n templates and the import guide |
+| **DevDesk Invoices** | [`/n8n/invoices`](https://docs.devdeskapp.com/n8n/invoices) | The invoices node: operations, tax, payments and limits |
+| **Templates Hub** | [`/templates/`](https://docs.devdeskapp.com/templates/) | The 10 published n8n templates and the import guide |
 | **AI Agents & LLMs** | [`/solutions/ai-agents`](https://docs.devdeskapp.com/solutions/ai-agents) | Using the node as an AI Agent tool |
-| **Enterprise Solutions** | [`/solutions/`](https://docs.devdeskapp.com/solutions/) | Local node vs cloud API, with measured timings |
+| **Enterprise Solutions** | [`/solutions/`](https://docs.devdeskapp.com/solutions/) | DevDesk App node, Code node or HTTP Request |
 
 ---
 
@@ -47,6 +49,9 @@ Built with **VitePress 1.6**:
 | #21594 | [CTC Offer Letter Generator](https://n8n.io/workflows/21594-generate-indian-ctc-offer-letters-with-devdeskapp-google-docs-gmail-and-slack/) | [Guide](https://docs.devdeskapp.com/templates/offer-letter-generator) |
 | #21595 | [Meta CAPI Lead Sync](https://n8n.io/workflows/21595-hash-and-sync-leads-to-meta-capi-with-devdeskapp-google-sheets-and-slack/) | [Guide](https://docs.devdeskapp.com/templates/meta-capi-lead-sync) |
 | #21596 | [Notion to WordPress Publisher](https://n8n.io/workflows/21596-publish-seo-safe-notion-blog-posts-to-wordpress-with-devdeskapp-and-slack/) | [Guide](https://docs.devdeskapp.com/templates/notion-wordpress-publisher) |
+| #22360 | [RSS Social Banner Publisher](https://n8n.io/workflows/22360-publish-rss-based-social-banner-posts-with-devdeskapp-linkedin-x-and-slack/) | [Guide](https://docs.devdeskapp.com/templates/rss-social-banner-publisher) |
+| #22361 | [GitHub PR Architecture Diagrams](https://n8n.io/workflows/22361-sync-github-pr-architecture-diagrams-with-devdeskapp-slack-and-notion/) | [Guide](https://docs.devdeskapp.com/templates/github-pr-architecture-diagrams) |
+| #22363 | [Payment Fraud Detection](https://n8n.io/workflows/22363-detect-payment-fraud-and-deduplicate-webhooks-with-devdeskapp-postgresql-and-slack/) | [Guide](https://docs.devdeskapp.com/templates/payment-fraud-detection) |
 
 ---
 
@@ -111,7 +116,8 @@ The generator needs Python, Playwright and a local Chrome install. Source screen
 - **Documentation**: [https://docs.devdeskapp.com](https://docs.devdeskapp.com)
 - **Web platform**: [https://www.devdeskapp.com](https://www.devdeskapp.com)
 - **npm package**: [https://www.npmjs.com/package/n8n-nodes-devdeskapp](https://www.npmjs.com/package/n8n-nodes-devdeskapp)
-- **Node source code**: [https://github.com/DevdeskApp/n8n-nodes-devdeskapp](https://github.com/DevdeskApp/n8n-nodes-devdeskapp)
+- **DevDesk Invoices node**: [npm](https://www.npmjs.com/package/@devdeskapp/n8n-nodes-devdeskapp), [source code](https://github.com/DevdeskApp/n8n-nodes-devdeskapp)
+- **DevDesk App node source code**: [https://github.com/DevdeskApp/n8n-nodes-devdeskapp-tools](https://github.com/DevdeskApp/n8n-nodes-devdeskapp-tools)
 
 ---
 

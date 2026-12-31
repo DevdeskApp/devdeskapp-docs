@@ -1,6 +1,6 @@
 ---
 title: 'About DevDeskApp'
-description: 'What DevDeskApp is: a privacy-first suite of 340+ browser-based developer tools, plus an n8n community node that brings core utilities into your workflows.'
+description: 'What DevDeskApp is: a privacy-first suite of 340+ browser-based developer tools, plus n8n community nodes for utilities and invoices.'
 ---
 # About DevDeskApp
 
@@ -16,6 +16,7 @@ Every day, engineers and automation builders paste sensitive data into random on
 DevDeskApp keeps that processing private:
 1. **DevDeskApp Web** ([devdeskapp.com](https://www.devdeskapp.com/)): the tools process your input in your browser. It is not sent to a DevDeskApp server.
 2. **n8n community node (`n8n-nodes-devdeskapp`)**: calls the free [DevDesk App API](/api/), which processes each request in memory and stores nothing.
+3. **DevDesk Invoices** ([devdeskapp.com/invoices](https://www.devdeskapp.com/invoices)): keeps the customers, products and invoices you save, so you can open them again on the site or in n8n.
 
 ---
 
@@ -32,14 +33,17 @@ More than 340 tools, grouped for everyday work:
 ### 2. n8n community node
 `n8n-nodes-devdeskapp` brings **19 operations** in 5 resources (JSON, Crypto, Text, Calculator, E-commerce) into n8n as typed form fields, so you can format payloads, hash fields, convert case and estimate salaries without writing Code nodes. See the [Operations Reference](/n8n/operations).
 
+### 3. DevDesk Invoices
+GST and VAT invoices with payments and PDF files, on the [invoices page](https://www.devdeskapp.com/invoices) and through the [DevDesk Invoices node](/n8n/invoices).
+
 ---
 
 ## Core principles
 
-- **Privacy first:** web tools process data in your browser, and the API processes n8n items in memory without storing them.
+- **Privacy first:** web tools process data in your browser, and the API processes n8n items in memory without storing them. Only DevDesk Invoices stores data, because it has to keep your invoices.
 - **Clear errors:** the API returns a readable message and error code for every bad input.
 - **Transparent maths:** calculators document their formulas. The CTC calculation shows the PF cap, PT and tax slabs it uses, and its output is an estimate.
-- **Open source:** the n8n node is MIT licensed.
+- **Open source:** the n8n nodes are MIT licensed.
 
 ---
 
@@ -59,4 +63,4 @@ Use **DevDeskApp Web** when a person needs a one-off answer: paste a payload, re
 1. Read [Installation](/n8n/installation) to add `n8n-nodes-devdeskapp` to a self-hosted n8n instance.
 2. Browse the [Operations Reference](/n8n/operations) for every parameter and output field.
 3. Import a ready-made workflow from the [Templates](/templates/) section and adapt it.
-4. See [Architecture](/about/architecture) for how the node runs inside n8n without external API calls.
+4. See [Architecture](/about/architecture) for how the website, the nodes and the API handle your data.

@@ -19,7 +19,7 @@ Autonomous AI agents, automated indexers, and LLM clients can register and acces
 
 ### Access Control & Privacy
 - **Zero Authentication Required**: All documentation, architecture articles, and workflow blueprints are 100% free and open access. No API keys, accounts, or bearer tokens are required.
-- **Privacy First**: Payloads and data processed via DevDeskApp execute purely in-memory on the local host with zero external transmission.
+- **Privacy**: The web tools process input in the browser. The n8n nodes send data to the DevDesk App API, which processes utility requests in memory and does not store them. DevDesk Invoices stores the records you save.
 - **Credentials Use**: Public documentation endpoints require no credentials. Scoped agent operations accept RFC 6750 Bearer headers or anonymous tokens.
 - **Politeness Policy**: 100ms interval between batch requests.
 
