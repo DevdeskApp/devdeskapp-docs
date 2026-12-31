@@ -85,4 +85,4 @@ This template creates an automated zero-trust gate before fulfilling orders:
 2. Open the [template on n8n.io](https://n8n.io/workflows/22363-detect-payment-fraud-and-deduplicate-webhooks-with-devdeskapp-postgresql-and-slack/) and click **Use for free**, or copy the workflow JSON.
 3. Paste it onto a new workflow canvas with **`Ctrl + V`** (**`Cmd + V`** on macOS).
 4. Configure your **Stripe Webhook Secret**, **PostgreSQL connection**, and **Slack channel**.
-5. Test using the sample webhook event and verify zero-delay in-memory checksum computation.
+5. Test using the sample webhook event and check that the checksum appears in the output.

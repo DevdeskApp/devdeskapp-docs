@@ -17,7 +17,7 @@ const cards: NavCard[] = [
     category: 'Architecture & Overview',
     badge: 'Core Concept',
     badgeType: 'indigo',
-    description: 'What the DevDeskApp node does, its 5 resources, and why it runs in-process with no external API calls.',
+    description: 'What the DevDeskApp node does, its 5 resources, and how it works with the DevDesk App API.',
     link: '/n8n/',
     linkText: 'n8n Overview',
     icon: '🚀'
@@ -35,7 +35,7 @@ const cards: NavCard[] = [
   {
     title: 'Operations Reference',
     category: 'Native Node Engine',
-    badge: '10 Operations',
+    badge: '19 Operations',
     badgeType: 'blue',
     description: 'Parameters, output fields and real sample outputs for all 19 operations.',
     link: '/n8n/operations',
@@ -43,11 +43,22 @@ const cards: NavCard[] = [
     icon: '⚙️'
   },
   {
+    title: 'DevDesk Invoices',
+    category: 'Invoicing',
+    badge: 'New Node',
+    badgeType: 'emerald',
+    description: 'Create, issue and track GST and VAT invoices, record payments and download PDF files from a workflow.',
+    link: '/n8n/invoices',
+    linkText: 'Invoices Node',
+    icon: '🧾',
+    highlight: true
+  },
+  {
     title: 'Workflow Templates',
     category: 'Official n8n.io Recipes',
-    badge: '2 Official Blueprints',
+    badge: '10 Templates',
     badgeType: 'emerald',
-    description: 'The 7 templates published on n8n.io, each with its pipeline, a real run and any fix needed after import.',
+    description: 'The 10 templates published on n8n.io, each with its pipeline, a real run and any fix needed after import.',
     link: '/templates/',
     linkText: 'Templates Catalog',
     icon: '🌟',
@@ -65,11 +76,11 @@ const cards: NavCard[] = [
     highlight: true
   },
   {
-    title: 'Enterprise Architecture',
-    category: 'Security & Benchmarks',
-    badge: 'Zero-Leak Audit',
+    title: 'Node, Code or HTTP Request',
+    category: 'Architecture',
+    badge: 'Comparison',
     badgeType: 'indigo',
-    description: 'Measured local node timings compared with calling cloud utility APIs over HTTP.',
+    description: 'When to use the DevDesk App node, a Code node or an HTTP Request node.',
     link: '/solutions/',
     linkText: 'Architecture & Solutions',
     icon: '🛡️'

@@ -42,7 +42,7 @@ const tabs = [
           <!-- Body Description -->
           <p class="hero-subtitle">
             Use <strong>340+ developer tools</strong> in your browser, and run the core JSON, crypto, text and CTC operations inside your
-            <strong>n8n workflows</strong> with <span class="highlight-privacy">no external API calls</span>, in microseconds per item.
+            <strong>n8n workflows</strong> with <span class="highlight-privacy">one free API key</span>. Create and track GST and VAT invoices with the DevDesk Invoices node.
           </p>
 
           <!-- Action Buttons -->
@@ -184,8 +184,8 @@ const tabs = [
 
             <!-- Terminal Bottom Bar -->
             <div class="terminal-bottombar">
-              <span class="status-live">● Real node output (v0.1.6)</span>
-              <span class="status-sec">Zero External Network Calls</span>
+              <span class="status-live">● Real node output</span>
+              <span class="status-sec">DevDesk App API</span>
             </div>
           </div>
         </div>

@@ -8,6 +8,8 @@ The DevDesk App API is a free REST API for jobs Indian online sellers, payroll t
 
 You can call it from any HTTP client, or from n8n with the [DevDesk App node](/n8n/) (`n8n-nodes-devdeskapp` version 0.2.0 or later).
 
+Invoices have an API of their own under `/api/invoices/v1`, with the same key. The easiest way to use it is the [DevDesk Invoices node](/n8n/invoices).
+
 | | |
 |---|---|
 | Base URL | `https://www.devdeskapp.com/api/v1` |

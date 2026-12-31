@@ -4,11 +4,15 @@ description: 'Get started with n8n-nodes-devdeskapp: what the community node doe
 ---
 # n8n Community Node: DevDeskApp
 
-`n8n-nodes-devdeskapp` is a community node for [n8n](https://n8n.io) that runs common developer utilities directly inside your workflow: JSON formatting and validation, hashing, Base64, UUIDs, slugs, case and URL conversion, an Indian CTC to in-hand estimate, and seven e-commerce and fintech helpers.
+`n8n-nodes-devdeskapp` is a community node for [n8n](https://n8n.io) that adds common developer utilities to your workflow: JSON formatting and validation, hashing, Base64, UUIDs, slugs, case and URL conversion, an Indian CTC to in-hand estimate, and seven e-commerce and fintech helpers.
+
+::: tip Looking for invoices?
+The [DevDesk Invoices node](/n8n/invoices) creates, issues and tracks GST and VAT invoices. It comes in its own package, `@devdeskapp/n8n-nodes-devdeskapp`.
+:::
 
 <div style="margin: 1.5rem 0; display: flex; gap: 8px; flex-wrap: wrap;">
   <span class="badge-live">Version <NodeVersion /> (latest)</span>
-  <span class="badge-live badge-green">7 published templates</span>
+  <span class="badge-live badge-green">10 published templates</span>
   <span class="badge-live badge-purple">5 resources · 19 operations</span>
   <span class="badge-live badge-blue">MIT licensed</span>
 </div>
@@ -85,5 +89,6 @@ The node declares `usableAsTool: true`. Attach it to the **Tool** port of an n8n
 ## 📖 Next steps
 
 - [Step-by-step installation guide &rarr;](/n8n/installation)
+- [DevDesk Invoices node &rarr;](/n8n/invoices)
 - [Operations reference with real outputs &rarr;](/n8n/operations)
 - [Official workflow templates &rarr;](/n8n/workflow-templates)

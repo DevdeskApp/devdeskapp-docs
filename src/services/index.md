@@ -5,7 +5,7 @@ description: 'Hire the official team behind n8n-nodes-devdeskapp to build produc
 
 # 💼 Custom n8n Workflow Automation & Consulting Services
 
-> **Built by the creators of [`n8n-nodes-devdeskapp`](https://www.npmjs.com/package/n8n-nodes-devdeskapp)** — the community node powering deterministic in-memory formatting, cryptography, payroll math, and AI agent function calling.
+> **Built by the creators of [`n8n-nodes-devdeskapp`](https://www.npmjs.com/package/n8n-nodes-devdeskapp)** — the community node for UPI links, GST data, payroll maths, hashing and JSON, and of the [DevDesk Invoices node](/n8n/invoices).
 
 Need robust, error-tolerant workflows for your company? We design, build, test, and maintain production-grade n8n automations tailored to your exact tech stack.
 

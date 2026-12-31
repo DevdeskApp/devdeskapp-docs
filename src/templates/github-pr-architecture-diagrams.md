@@ -26,12 +26,12 @@ Code reviewers frequently struggle to visualize database migrations, system work
 This template automates continuous architecture reviews on every Pull Request:
 
 1. **Intakes GitHub PR Events**: Triggers on pull request submissions or schema file changes (`schema.prisma`, `migrations.sql`, or `.mermaid` definitions).
-2. **In-Memory Base64 & Slug Encoding**: Encodes raw Mermaid diagram definitions into URL-safe strings for real-time SVG rendering with DevDeskApp **Base64 Converter** and **Slugify String**.
+2. **Base64 and slug encoding**: Encodes raw Mermaid diagram definitions into URL-safe strings for real-time SVG rendering with DevDeskApp **Base64 Converter** and **Slugify String**.
 3. **Cryptographic Schema Fingerprinting**: Computes a **SHA-256 hash** of the schema to detect architectural drift and generates a **UUID v4** execution audit token.
 4. **Multi-Channel Architecture Sync**: Posts visual diagram previews directly into engineering **Slack** channels and updates the **Notion** architecture documentation wiki.
 
-::: tip Deterministic In-Memory Processing
-All Base64 encoding, SHA-256 schema hashing, and slugification execute 100% in-memory within `n8n-nodes-devdeskapp`. Your proprietary codebase schemas and PR diffs never touch external third-party API converters.
+::: warning Where your diagram goes
+From node version 0.2.0, Base64, hashing and slugs are worked out by the [DevDesk App API](/api/), which processes each request in memory and does not store it. Do not send schemas that must never leave your own servers.
 :::
 
 ---

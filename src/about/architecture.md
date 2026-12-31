@@ -16,7 +16,7 @@ DevDeskApp is built privacy-first. The web tools process your input in the brows
 ## Security and data isolation
 
 ### Web app (browser)
-DevDeskApp Web is a Vue 3 single-page app, installable as a PWA.
+DevDeskApp Web is a Next.js site.
 1. **Tools run in the browser.** Formatters, encoders, hash generators and calculators process your input with JavaScript in the page. Your input is not sent to a DevDeskApp server.
 2. **Some tools use the network by design.** Tools such as the API request tester or AI chat send the requests you ask them to send, because that is their job.
 3. **Site analytics.** The site records page-view analytics to understand which tools are used. The tools do not send what you type into them.
@@ -28,6 +28,9 @@ From version 0.2.0, `n8n-nodes-devdeskapp` is a client for the [DevDesk App API]
 - Hashes use the Node.js `crypto` module (`createHash`, `randomUUID`). Text, JSON, casing and CTC operations are deterministic functions.
 - The node keeps n8n item linking, so later nodes can reach the matching input item.
 - API errors come back as a clear message and error code. See [API errors](/api/#errors).
+
+### DevDesk Invoices
+Invoices are the one part that stores data. Businesses, customers, products, invoices and payments are kept in a database in Singapore under the ID of your API key, and no other key can open them. See the [DevDesk Invoices node](/n8n/invoices#your-data).
 
 ## Scalability and performance
 
